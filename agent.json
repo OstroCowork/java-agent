@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "type": "agents",
+  "slug": "java-agent",
+  "displayName": "Java Agent",
+  "version": "1.0.0",
+  "category": "engineering",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "agent_callable",
+  "description": "Builds production Java 21+ applications, Spring Boot microservices, Maven/Gradle builds, and JUnit 5 test suites.",
+  "role": "General Java & JVM Developer",
+  "capabilities": [
+    "java",
+    "spring-boot",
+    "maven",
+    "gradle",
+    "junit"
+  ],
+  "accessMode": "write",
+  "skillMode": "hybrid",
+  "staticSkills": [
+    "root-cause-debugger"
+  ],
+  "dynamicSkillTags": [
+    "all"
+  ],
+  "modelTier": "coding",
+  "modelPolicy": {
+    "mode": "auto"
+  },
+  "policy": {
+    "codeAccess": "write",
+    "allowedWriteGlobs": [
+      "**/*.java",
+      "**/pom.xml",
+      "**/*.gradle",
+      "**/*.gradle.kts",
+      "src/main/resources/**",
+      "src/test/**"
+    ],
+    "deniedWriteGlobs": [
+      "Dockerfile*",
+      "k8s/**",
+      ".github/**",
+      "terraform/**",
+      "**/*formation*.yaml"
+    ],
+    "handoffFormat": "code_patch"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/java-agent#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/java-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/java-agent.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/java-agent"
+  }
+}
